@@ -1,54 +1,70 @@
 import React from "react";
+import { FaBriefcase, FaExternalLinkAlt } from "react-icons/fa";
 import "./Experience.css";
 
-const entries = [
+const workHistory = [
   {
-    title: "Web Developer",
-    org: { name: "StudKits", url: "https://www.studkits.shop" },
-    date: "2024 - Present",
+    role: "Co-Founder & Web Developer",
+    company: "StudKits",
+    url: "https://studkits.vercel.app/",
+    period: "2024 — Present",
+    type: "EdTech Startup",
     bullets: [
-      "Develop and maintain the StudKits platform that helps students discover project kits and study resources.",
-      "Enhance user experience through a clean, intuitive UI and responsive layouts for both desktop and mobile devices.",
-      "Implement resource sharing features to encourage peer collaboration and support among students.",
+      "Co-founded and engineered the StudKits educational platform providing IoT, robotics, and electronics project kits & learning resources for engineering students.",
+      "Architected responsive, mobile-first interfaces and resource-sharing features to foster peer collaboration and hands-on project discovery.",
+      "Spearheaded product development and technical workflows, delivering 15+ student hardware/software project kits within the first 6 months.",
     ],
   },
   {
-    title: "Intern",
-    org: { name: "Technovision India Pvt Ltd", url: "https://technovisionindia.in/" },
-    date: "2023",
+    role: "Engineering Intern",
+    company: "Technovision India Pvt Ltd",
+    url: "https://technovisionindia.in/",
+    period: "2023",
+    type: "Internship",
     bullets: [
-      "Supported senior engineers with basic testing, documentation, and electronics-related tasks.",
-      "Assisted in integrating hardware modules and troubleshooting real-world systems issues.",
-      "Gained hands-on experience with industry-standard tools and practices.",
+      "Supported senior engineers with electronic hardware testing, benchmark validation, and technical documentation.",
+      "Assisted in integrating microcontroller modules and troubleshooting real-world industrial systems.",
+      "Gained hands-on experience with industry-standard instrumentation, circuit debugging, and collaborative engineering workflows.",
     ],
   },
 ];
 
 const Experience = () => (
-  <section className="experience" id="experience">
-    <h2>Professional Experience</h2>
+  <section className="experience-editorial-section" id="experience">
+    <div className="section-header">
+      <span className="section-tag">
+        <FaBriefcase /> Professional Journey
+      </span>
+      <h2 className="section-title">Work Experience</h2>
+      <p className="section-subtitle">
+        Hands-on experience co-founding an EdTech venture, architecting software, and testing hardware systems.
+      </p>
+    </div>
 
-    <div className="experience-list">
-      {entries.map((e, i) => (
-        <article className="experience-item" key={i}>
-          <div className="exp-badge">{e.date}</div>
-          <div className="exp-head">
-            <div className="exp-icon">💼</div>
-            <div className="exp-title">
-              <h3>{e.title}</h3>
-              <div className="exp-org">
-                <b>
-                  <a href={e.org.url} target="_blank" rel="noreferrer">
-                    {e.org.name}
-                  </a>
-                </b>
+    <div className="experience-timeline-container">
+      {workHistory.map((item, idx) => (
+        <article className="experience-glass-card" key={idx}>
+          <div className="exp-card-header">
+            <div>
+              <div className="exp-badge-row">
+                <span className="exp-period-pill">{item.period}</span>
+                <span className="exp-type-pill">{item.type}</span>
               </div>
+              <h3 className="exp-role-heading">{item.role}</h3>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="exp-company-link"
+              >
+                {item.company} <FaExternalLinkAlt className="external-tiny-glyph" />
+              </a>
             </div>
           </div>
 
-          <ul>
-            {e.bullets.map((b, idx) => (
-              <li key={idx}>{b}</li>
+          <ul className="exp-bullet-points">
+            {item.bullets.map((bullet, bIdx) => (
+              <li key={bIdx}>{bullet}</li>
             ))}
           </ul>
         </article>
