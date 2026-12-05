@@ -105,6 +105,7 @@
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: var(--radius-full);
+  white-space: nowrap;
   transition: var(--transition);
   position: relative;
 }

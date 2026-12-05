@@ -8,7 +8,7 @@ const navLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Education", href: "#education" },
-  { label: "Beyond", href: "#beyond" },
+  { label: "Open Source", href: "#open-source" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -22,7 +22,7 @@ const Header = () => {
       setScrolled(window.scrollY > 25);
 
       // Detect active section
-      const sections = ["hero", "about", "projects", "skills", "experience", "education", "beyond", "contact"];
+      const sections = ["hero", "about", "projects", "skills", "experience", "education", "open-source", "contact"];
       const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
